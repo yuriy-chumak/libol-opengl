@@ -83,22 +83,14 @@
          (setq GL2 GL_LIBRARY)
          (setq GetProcAddress (GL2 type-vptr "gl2GetProcAddress" type-string)) ))
    ; -=( WebGL )=-----------
-   (Emscripten
+   (Wasm
       (begin
          (setq GL_LIBRARY
-            (load-dynamic-library #false))
-
-;;          ;; old gl4es hack: add "gl4es_" prefix to all opengl functions
-;;          (define (GL_LIBRARY type name . prototype)
-;;             (let ((rtti (cons type prototype))
-;;                   (function (dlsym gl4es (string-append "gl4es_" name))))
-;;                (if function
-;;                   (lambda args
-;;                      (ffi function rtti args)))))
-
+            (load-dynamic-library "webGL.js"))
 
          (setq GL2 GL_LIBRARY)
-         (setq GetProcAddress (GL2 type-vptr "gl2GetProcAddress" type-string)) ))
+         (setq JS (dlopen "webGL.js"))
+         (setq GetProcAddress (lambda (name) (dlsym JS name))) ))
 
 ;;    ; -=( macOS )=--------------------------------------
 ;;    (Darwin
