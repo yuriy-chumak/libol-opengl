@@ -1105,13 +1105,17 @@
 
 ; ============================================================================
 ; == implementation ==========================================================
-(import (scheme base)
+(import (scheme core)
         (OpenGL platform))
 
 (begin
    (define GL_VERSION_3_1 1)
 
    (setq GL gl:GetProcAddress)
+   (setq GLenum& (fft& GLenum))
+   (setq GLchar** (fft* GLchar*))
+   (setq GLsizei& (fft& GLsizei))
+   (setq GLvoid*& (fft& GLvoid*))
 
  ; 1.0 core ------------------------------
    (define GL_VERSION_1_0 1)
@@ -1328,10 +1332,10 @@
    (define glGetIntegerv                     (GL GLvoid "glGetIntegerv" GLenum GLint&))
    (define glGetString                       (GL GLubyte* "glGetString" GLenum))
    (define glGetTexImage                     (GL GLvoid "glGetTexImage" GLenum GLint GLenum GLenum GLvoid*))
-   (define glGetTexParameteriv               (GL GLvoid "glGetTexParameteriv" GLenum GLenum GLint*))
-   (define glGetTexParameterfv               (GL GLvoid "glGetTexParameterfv" GLenum GLenum GLfloat*))
-   (define glGetTexLevelParameterfv          (GL GLvoid "glGetTexLevelParameterfv" GLenum GLint GLenum GLfloat*))
-   (define glGetTexLevelParameteriv          (GL GLvoid "glGetTexLevelParameteriv" GLenum GLint GLenum GLint*))
+   (define glGetTexParameteriv               (GL GLvoid "glGetTexParameteriv" GLenum GLenum GLint&))
+   (define glGetTexParameterfv               (GL GLvoid "glGetTexParameterfv" GLenum GLenum GLfloat&))
+   (define glGetTexLevelParameterfv          (GL GLvoid "glGetTexLevelParameterfv" GLenum GLint GLenum GLfloat&))
+   (define glGetTexLevelParameteriv          (GL GLvoid "glGetTexLevelParameteriv" GLenum GLint GLenum GLint&))
    (define glIsEnabled                       (GL GLboolean "glIsEnabled" GLenum))
    (define glDepthRange                      (GL GLvoid "glDepthRange" GLclampd GLclampd))
    (define glViewport                        (GL GLvoid "glViewport" GLint GLint GLsizei GLsizei))
@@ -1373,7 +1377,7 @@
 
    (define glDrawArrays                      (GL GLvoid "glDrawArrays" GLenum GLint GLsizei))
    (define glDrawElements                    (GL GLvoid "glDrawElements" GLenum GLsizei GLenum fft-any))
-   (define glGetPointerv                     (GL GLvoid "glGetPointerv" GLenum (fft& type-vptr))) ; GLvoid**
+   (define glGetPointerv                     (GL GLvoid "glGetPointerv" GLenum GLvoid*&)) ; GLvoid**
    (define glPolygonOffset                   (GL GLvoid "glPolygonOffset" GLfloat GLfloat))
    (define glCopyTexImage1D                  (GL GLvoid "glCopyTexImage1D" GLenum GLint GLenum GLint GLint GLsizei GLint))
    (define glCopyTexImage2D                  (GL GLvoid "glCopyTexImage2D" GLenum GLint GLenum GLint GLint GLsizei GLsizei GLint))
@@ -1582,20 +1586,20 @@
    (define glIsQuery                         (GL GLboolean "glIsQuery" GLuint))
    (define glBeginQuery                      (GL GLvoid "glBeginQuery" GLenum GLuint))
    (define glEndQuery                        (GL GLvoid "glEndQuery" GLenum))
-   (define glGetQueryiv                      (GL GLvoid "glGetQueryiv" GLenum GLenum GLint*))
-   (define glGetQueryObjectiv                (GL GLvoid "glGetQueryObjectiv" GLuint GLenum GLint*))
-   (define glGetQueryObjectuiv               (GL GLvoid "glGetQueryObjectuiv" GLuint GLenum GLuint*))
+   (define glGetQueryiv                      (GL GLvoid "glGetQueryiv" GLenum GLenum GLint&))
+   (define glGetQueryObjectiv                (GL GLvoid "glGetQueryObjectiv" GLuint GLenum GLint&))
+   (define glGetQueryObjectuiv               (GL GLvoid "glGetQueryObjectuiv" GLuint GLenum GLuint&))
    (define glBindBuffer                      (GL GLvoid "glBindBuffer" GLenum GLuint))
    (define glDeleteBuffers                   (GL GLvoid "glDeleteBuffers" GLsizei GLuint*))
    (define glGenBuffers                      (GL GLvoid "glGenBuffers" GLsizei GLuint&))
    (define glIsBuffer                        (GL GLboolean "glIsBuffer" GLuint))
-   (define glBufferData                      (GL GLvoid "glBufferData" GLenum GLsizeiptr fft-any GLenum))
-   (define glBufferSubData                   (GL GLvoid "glBufferSubData" GLenum GLintptr GLsizeiptr fft-any))
-   (define glGetBufferSubData                (GL GLvoid "glGetBufferSubData" GLenum GLintptr GLsizeiptr fft-any))
+   (define glBufferData                      (GL GLvoid "glBufferData" GLenum GLsizeiptr GLvoid* GLenum))
+   (define glBufferSubData                   (GL GLvoid "glBufferSubData" GLenum GLintptr GLsizeiptr GLvoid*))
+   (define glGetBufferSubData                (GL GLvoid "glGetBufferSubData" GLenum GLintptr GLsizeiptr GLvoid*))
    (define glMapBuffer                       (GL type-vptr "glMapBuffer" GLenum GLenum))
    (define glUnmapBuffer                     (GL GLboolean "glUnmapBuffer" GLenum))
-   (define glGetBufferParameteriv            (GL GLvoid "glGetBufferParameteriv" GLenum GLenum GLint*))
-   (define glGetBufferPointerv               (GL GLvoid "glGetBufferPointerv" GLenum GLenum fft-any))
+   (define glGetBufferParameteriv            (GL GLvoid "glGetBufferParameteriv" GLenum GLenum GLint&))
+   (define glGetBufferPointerv               (GL GLvoid "glGetBufferPointerv" GLenum GLenum GLvoid*&))
 
  ; 2.0 core ------------------------------
    (define GL_VERSION_2_0 1)
@@ -1681,10 +1685,6 @@
    (define GL_STENCIL_BACK_VALUE_MASK        #x8CA4)
    (define GL_STENCIL_BACK_WRITEMASK         #x8CA5)
 
-   (define GLenum& (fft& GLenum))
-   (define GLchar** (fft* GLchar*))
-   (define GLsizei& (fft& GLsizei))
-
    (define glBlendEquationSeparate           (GL GLvoid "glBlendEquationSeparate" GLenum GLenum))
    (define glDrawBuffers                     (GL GLvoid "glDrawBuffers" GLsizei GLenum*))
    (define glStencilOpSeparate               (GL GLvoid "glStencilOpSeparate" GLenum GLenum GLenum GLenum))
@@ -1715,7 +1715,7 @@
    (define glGetVertexAttribdv               (GL GLvoid "glGetVertexAttribdv" GLuint GLenum GLdouble&))
    (define glGetVertexAttribfv               (GL GLvoid "glGetVertexAttribfv" GLuint GLenum GLfloat&))
    (define glGetVertexAttribiv               (GL GLvoid "glGetVertexAttribiv" GLuint GLenum GLint&))
-   (define glGetVertexAttribPointerv         (GL GLvoid "glGetVertexAttribPointerv" GLuint GLenum (fft& type-vptr)))
+   (define glGetVertexAttribPointerv         (GL GLvoid "glGetVertexAttribPointerv" GLuint GLenum GLvoid*&))
    (define glIsProgram                       (GL GLboolean "glIsProgram" GLuint))
    (define glIsShader                        (GL GLboolean "glIsShader" GLuint))
    (define glLinkProgram                     (GL GLvoid "glLinkProgram" GLuint))
@@ -2042,8 +2042,8 @@
    (define GL_VERTEX_ARRAY_BINDING           #x85B5)
 
    (define glColorMaski                      (GL GLvoid "glColorMaski" GLuint GLboolean GLboolean GLboolean GLboolean))
-   (define glGetBooleani_v                   (GL GLvoid "glGetBooleani_v" GLenum GLuint GLboolean*))
-   (define glGetIntegeri_v                   (GL GLvoid "glGetIntegeri_v" GLenum GLuint GLint*))
+   (define glGetBooleani_v                   (GL GLvoid "glGetBooleani_v" GLenum GLuint (fft& GLboolean)))
+   (define glGetIntegeri_v                   (GL GLvoid "glGetIntegeri_v" GLenum GLuint GLint&))
    (define glEnablei                         (GL GLvoid "glEnablei" GLenum GLuint))
    (define glDisablei                        (GL GLvoid "glDisablei" GLenum GLuint))
    (define glIsEnabledi                      (GL GLboolean "glIsEnabledi" GLenum GLuint))
@@ -2057,8 +2057,8 @@
    (define glBeginConditionalRender          (GL GLvoid "glBeginConditionalRender" GLuint GLenum))
    (define glEndConditionalRender            (GL GLvoid "glEndConditionalRender"))
    (define glVertexAttribIPointer            (GL GLvoid "glVertexAttribIPointer" GLuint GLint GLenum GLsizei GLvoid*))
-   (define glGetVertexAttribIiv              (GL GLvoid "glGetVertexAttribIiv" GLuint GLenum GLint*))
-   (define glGetVertexAttribIuiv             (GL GLvoid "glGetVertexAttribIuiv" GLuint GLenum GLuint*))
+   (define glGetVertexAttribIiv              (GL GLvoid "glGetVertexAttribIiv" GLuint GLenum GLint&))
+   (define glGetVertexAttribIuiv             (GL GLvoid "glGetVertexAttribIuiv" GLuint GLenum GLuint&))
    (define glVertexAttribI1i                 (GL GLvoid "glVertexAttribI1i" GLuint GLint))
    (define glVertexAttribI2i                 (GL GLvoid "glVertexAttribI2i" GLuint GLint GLint))
    (define glVertexAttribI3i                 (GL GLvoid "glVertexAttribI3i" GLuint GLint GLint GLint))
@@ -2079,7 +2079,7 @@
    (define glVertexAttribI4sv                (GL GLvoid "glVertexAttribI4sv" GLuint GLshort*))
    (define glVertexAttribI4ubv               (GL GLvoid "glVertexAttribI4ubv" GLuint GLubyte*))
    (define glVertexAttribI4usv               (GL GLvoid "glVertexAttribI4usv" GLuint GLushort*))
-   (define glGetUniformuiv                   (GL GLvoid "glGetUniformuiv" GLuint GLint GLuint*))
+   (define glGetUniformuiv                   (GL GLvoid "glGetUniformuiv" GLuint GLint GLuint&))
    (define glBindFragDataLocation            (GL GLvoid "glBindFragDataLocation" GLuint GLuint GLchar*))
    (define glGetFragDataLocation             (GL GLint "glGetFragDataLocation" GLuint GLchar*))
    (define glUniform1ui                      (GL GLvoid "glUniform1ui" GLint GLuint))
@@ -2092,8 +2092,8 @@
    (define glUniform4uiv                     (GL GLvoid "glUniform4uiv" GLint GLsizei GLuint*))
    (define glTexParameterIiv                 (GL GLvoid "glTexParameterIiv" GLenum GLenum GLint*))
    (define glTexParameterIuiv                (GL GLvoid "glTexParameterIuiv" GLenum GLenum GLuint*))
-   (define glGetTexParameterIiv              (GL GLvoid "glGetTexParameterIiv" GLenum GLenum GLint*))
-   (define glGetTexParameterIuiv             (GL GLvoid "glGetTexParameterIuiv" GLenum GLenum GLuint*))
+   (define glGetTexParameterIiv              (GL GLvoid "glGetTexParameterIiv" GLenum GLenum GLint&))
+   (define glGetTexParameterIuiv             (GL GLvoid "glGetTexParameterIuiv" GLenum GLenum GLuint&))
    (define glClearBufferiv                   (GL GLvoid "glClearBufferiv" GLenum GLint GLint*))
    (define glClearBufferuiv                  (GL GLvoid "glClearBufferuiv" GLenum GLint GLuint*))
    (define glClearBufferfv                   (GL GLvoid "glClearBufferfv" GLenum GLint GLfloat*))
@@ -2104,7 +2104,7 @@
    (define glDeleteRenderbuffers             (GL GLvoid "glDeleteRenderbuffers" GLsizei GLuint*))
    (define glGenRenderbuffers                (GL GLvoid "glGenRenderbuffers" GLsizei GLuint&))
    (define glRenderbufferStorage             (GL GLvoid "glRenderbufferStorage" GLenum GLenum GLsizei GLsizei))
-   (define glGetRenderbufferParameteriv      (GL GLvoid "glGetRenderbufferParameteriv" GLenum GLenum GLint*))
+   (define glGetRenderbufferParameteriv      (GL GLvoid "glGetRenderbufferParameteriv" GLenum GLenum GLint&))
    (define glIsFramebuffer                   (GL GLboolean "glIsFramebuffer" GLuint))
    (define glBindFramebuffer                 (GL GLvoid "glBindFramebuffer" GLenum GLuint))
    (define glDeleteFramebuffers              (GL GLvoid "glDeleteFramebuffers" GLsizei GLuint*))
@@ -2114,7 +2114,7 @@
    (define glFramebufferTexture2D            (GL GLvoid "glFramebufferTexture2D" GLenum GLenum GLenum GLuint GLint))
    (define glFramebufferTexture3D            (GL GLvoid "glFramebufferTexture3D" GLenum GLenum GLenum GLuint GLint GLint))
    (define glFramebufferRenderbuffer         (GL GLvoid "glFramebufferRenderbuffer" GLenum GLenum GLenum GLuint))
-   (define glGetFramebufferAttachmentParameteriv (GL GLvoid "glGetFramebufferAttachmentParameteriv" GLenum GLenum GLenum GLint*))
+   (define glGetFramebufferAttachmentParameteriv (GL GLvoid "glGetFramebufferAttachmentParameteriv" GLenum GLenum GLenum GLint&))
    (define glGenerateMipmap                  (GL GLvoid "glGenerateMipmap" GLenum))
    (define glBlitFramebuffer                 (GL GLvoid "glBlitFramebuffer" GLint GLint GLint GLint GLint GLint GLint GLint GLbitfield GLenum))
    (define glRenderbufferStorageMultisample  (GL GLvoid "glRenderbufferStorageMultisample" GLenum GLsizei GLenum GLsizei GLsizei))
@@ -2159,7 +2159,7 @@
    (define glTexBuffer                       (GL GLvoid "glTexBuffer" GLenum GLenum GLuint))
    (define glPrimitiveRestartIndex           (GL GLvoid "glPrimitiveRestartIndex" GLuint))
 
-  ; ARB_copy_buffer
+ ; ARB_copy_buffer
    (define GL_ARB_copy_buffer 1)
 
    (define GL_COPY_READ_BUFFER               #x8F36)
@@ -2168,17 +2168,6 @@
 
  ; ARB_uniform_buffer_object
    (define GL_ARB_uniform_buffer_object 1)
-
-   (define glGetUniformIndices               (GL GLvoid "GetUniformIndices" GLuint GLsizei (fft* GLchar*) GLuint&))
-   (define glGetActiveUniformsiv             (GL GLvoid "GetActiveUniformsiv" GLuint GLsizei GLuint* GLenum GLint&))
-   (define glGetActiveUniformName            (GL GLvoid "GetActiveUniformName" GLuint GLuint GLsizei GLsizei* GLchar*))
-   (define glGetUniformBlockIndex            (GL GLuint "GetUniformBlockIndex" GLuint GLchar*))
-   (define glGetActiveUniformBlockiv         (GL GLvoid "GetActiveUniformBlockiv" GLuint GLuint GLenum GLint*))
-   (define glGetActiveUniformBlockName       (GL GLvoid "GetActiveUniformBlockName" GLuint GLuint GLsizei GLsizei* GLchar*))
-   (define glBindBufferRange                 (GL GLvoid "BindBufferRange" GLenum GLuint GLuint GLintptr GLsizeiptr))
-   (define glBindBufferBase                  (GL GLvoid "BindBufferBase" GLenum GLuint GLuint))
-   (define glGetIntegeri_v                   (GL GLvoid "GetIntegeri_v" GLenum GLuint GLint*))
-   (define glUniformBlockBinding             (GL GLvoid "UniformBlockBinding" GLuint GLuint GLuint))
 
    (define GL_UNIFORM_BUFFER                 #x8A11)
    (define GL_UNIFORM_BUFFER_BINDING         #x8A28)
@@ -2213,5 +2202,16 @@
    (define GL_UNIFORM_BLOCK_REFERENCED_BY_GEOMETRY_SHADER #x8A45)
    (define GL_UNIFORM_BLOCK_REFERENCED_BY_FRAGMENT_SHADER #x8A46)
    (define GL_INVALID_INDEX                  #xFFFFFFFF)
+
+   (define glGetUniformIndices               (GL GLvoid "glGetUniformIndices" GLuint GLsizei (fft* GLchar*) GLuint&))
+   (define glGetActiveUniformsiv             (GL GLvoid "glGetActiveUniformsiv" GLuint GLsizei GLuint* GLenum GLint&))
+   (define glGetActiveUniformName            (GL GLvoid "glGetActiveUniformName" GLuint GLuint GLsizei GLsizei& type-bytevector))
+   (define glGetUniformBlockIndex            (GL GLuint "glGetUniformBlockIndex" GLuint GLchar*))
+   (define glGetActiveUniformBlockiv         (GL GLvoid "glGetActiveUniformBlockiv" GLuint GLuint GLenum GLint&))
+   (define glGetActiveUniformBlockName       (GL GLvoid "glGetActiveUniformBlockName" GLuint GLuint GLsizei GLsizei& type-bytevector))
+   (define glBindBufferRange                 (GL GLvoid "glBindBufferRange" GLenum GLuint GLuint GLintptr GLsizeiptr))
+   (define glBindBufferBase                  (GL GLvoid "glBindBufferBase" GLenum GLuint GLuint))
+   (define glGetIntegeri_v                   (GL GLvoid "glGetIntegeri_v" GLenum GLuint GLint&))
+   (define glUniformBlockBinding             (GL GLvoid "glUniformBlockBinding" GLuint GLuint GLuint))
 
 ))
